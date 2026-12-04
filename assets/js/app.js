@@ -109,3 +109,55 @@ if (adminMenuToggle && adminMenu) {
     }
   });
 }
+
+
+/* GESTION DU CENTRE DE NOTIFICATIONS */
+const notificationList = document.querySelector("#notificationList");
+const notificationTotal = document.querySelector("#notificationTotal");
+const notificationUnread = document.querySelector("#notificationUnread");
+const markAllNotificationsRead = document.querySelector("#markAllNotificationsRead");
+
+if (notificationList && notificationTotal && notificationUnread) {
+  function updateNotificationCounters() {
+    const notifications = notificationList.querySelectorAll("[data-notification]");
+    const unread = notificationList.querySelectorAll("[data-notification].unread");
+
+    notificationTotal.textContent = notifications.length;
+    notificationUnread.textContent = unread.length;
+  }
+
+  notificationList.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-mark-read]");
+
+    if (!button) return;
+
+    const notification = button.closest("[data-notification]");
+
+    if (notification) {
+      notification.classList.remove("unread");
+      button.textContent = "✓ Lu";
+      button.disabled = true;
+      updateNotificationCounters();
+    }
+  });
+
+  if (markAllNotificationsRead) {
+    markAllNotificationsRead.addEventListener("click", () => {
+      notificationList.querySelectorAll("[data-notification]").forEach((notification) => {
+        notification.classList.remove("unread");
+
+        const button = notification.querySelector("[data-mark-read]");
+
+        if (button) {
+          button.textContent = "✓ Lu";
+          button.disabled = true;
+        }
+      });
+
+      updateNotificationCounters();
+    });
+  }
+
+  updateNotificationCounters();
+}
+
