@@ -126,3 +126,14 @@ a { color: inherit; text-decoration: none; }
 .admin-menu-item.logout-item {
   color: #dc2626;
 }
+
+
+/* CORRECTION POSITION MENU ADMINISTRATEUR */
+.sidebar-bottom {
+  position: relative;
+}
+
+.admin-menu {
+  left: 0;
+  bottom: 58px;
+}
