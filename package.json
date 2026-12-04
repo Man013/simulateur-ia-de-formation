@@ -1,0 +1,12 @@
+{
+  "name": "simulateur-ia-de-formation",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Plateforme de simulation et de formation à la relation client avec IA.",
+  "scripts": {
+    "dev": "netlify dev"
+  },
+  "devDependencies": {
+    "netlify-cli": "^23.0.0"
+  }
+}
