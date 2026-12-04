@@ -72,3 +72,40 @@
   const validPages = ["dashboard", "simulations", "scenarios", "results", "team", "settings", "help"];
   showPage(validPages.includes(initialPage) ? initialPage : "dashboard");
 })();
+
+
+
+
+/* MENU ADMINISTRATEUR */
+const adminMenuToggle = document.querySelector("#adminMenuToggle");
+const adminMenu = document.querySelector("#adminMenu");
+
+if (adminMenuToggle && adminMenu) {
+  function closeAdminMenu() {
+    adminMenu.hidden = true;
+    adminMenuToggle.setAttribute("aria-expanded", "false");
+  }
+
+  adminMenuToggle.addEventListener("click", (event) => {
+    event.stopPropagation();
+
+    const isOpening = adminMenu.hidden;
+    adminMenu.hidden = !isOpening;
+    adminMenuToggle.setAttribute("aria-expanded", String(isOpening));
+  });
+
+  document.addEventListener("click", (event) => {
+    if (
+      !adminMenu.contains(event.target) &&
+      !adminMenuToggle.contains(event.target)
+    ) {
+      closeAdminMenu();
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      closeAdminMenu();
+    }
+  });
+}
