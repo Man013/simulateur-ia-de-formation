@@ -152,3 +152,144 @@ a { color: inherit; text-decoration: none; }
   width: 245px;
   z-index: 1000;
 }
+
+
+
+/* CENTRE DE NOTIFICATIONS */
+.notification-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 24px 0;
+}
+
+.notification-summary-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 20px;
+  background: #ffffff;
+  border: 1px solid #e5eaf1;
+  border-radius: 12px;
+}
+
+.notification-summary-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  background: #eff6ff;
+  border-radius: 12px;
+  font-size: 22px;
+}
+
+.notification-summary-card strong {
+  display: block;
+  color: #172b4d;
+  font-size: 24px;
+}
+
+.notification-summary-card small {
+  display: block;
+  margin-top: 4px;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.notification-panel {
+  padding: 22px;
+  background: #ffffff;
+  border: 1px solid #e5eaf1;
+  border-radius: 12px;
+}
+
+.notification-panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.notification-panel-heading h2 {
+  margin: 0;
+  color: #172b4d;
+  font-size: 18px;
+}
+
+.notification-panel-heading span {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.notification-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 17px 10px;
+  border-top: 1px solid #edf0f5;
+}
+
+.notification-item.unread {
+  background: #f5f9ff;
+}
+
+.notification-icon {
+  font-size: 22px;
+}
+
+.notification-content {
+  flex: 1;
+}
+
+.notification-content strong {
+  display: block;
+  color: #263449;
+  font-size: 14px;
+}
+
+.notification-content p {
+  margin: 5px 0;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.notification-content small {
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.notification-read {
+  padding: 8px 12px;
+  border: 1px solid #dbe3ee;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #315b91;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.notification-read:hover {
+  background: #eff6ff;
+}
+
+@media (max-width: 600px) {
+  .notification-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .notification-item {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .notification-read {
+    margin-left: 36px;
+  }
+
+  .notification-panel-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
