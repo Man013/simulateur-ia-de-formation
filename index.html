@@ -32,7 +32,37 @@
     </nav>
     <div class="sidebar-bottom">
       <div class="help-card"><div class="help-icon">✦</div><strong>Besoin d'aide ?</strong><p>Retrouvez les conseils pour réussir vos entraînements.</p><a href="#help" data-page="help">Centre d'aide <span>↗</span></a></div>
-      <div class="profile"><div class="avatar">AD</div><div class="profile-copy"><strong>Administrateur</strong><small>Espace de démonstration</small></div><button class="more-button" aria-label="Plus d'options">···</button></div>
+      
+<div class="profile">
+  <div class="avatar">AD</div>
+  <div class="profile-copy">
+    <strong>Administrateur</strong>
+    <small>Espace de démonstration</small>
+  </div>
+  <button
+    class="more-button"
+    id="adminMenuToggle"
+    type="button"
+    aria-label="Ouvrir le menu administrateur"
+    aria-expanded="false"
+    aria-controls="adminMenu"
+  >···</button>
+</div>
+
+<div class="admin-menu" id="adminMenu" hidden>
+  <div class="admin-menu-heading">COMPTE ADMINISTRATEUR</div>
+
+  <button type="button" class="admin-menu-item" data-admin-action="profile">👤 Mon profil</button>
+  <button type="button" class="admin-menu-item" data-admin-action="notifications">🔔 Notifications</button>
+  <button type="button" class="admin-menu-item" data-admin-action="account">⚙️ Paramètres du compte</button>
+  <button type="button" class="admin-menu-item" data-admin-action="security">🛡️ Sécurité du compte</button>
+  <button type="button" class="admin-menu-item" data-admin-action="help">❓ Aide et assistance</button>
+
+  <div class="admin-menu-divider"></div>
+
+  <button type="button" class="admin-menu-item logout-item" data-admin-action="logout">🚪 Déconnexion</button>
+</div>
+
     </div>
   </aside>
 
