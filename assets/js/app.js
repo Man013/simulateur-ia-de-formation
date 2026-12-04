@@ -1,43 +1,74 @@
-const modal = document.querySelector("#scenarioModal");
-const modalTitle = document.querySelector("#modalTitle");
-const modalDescription = document.querySelector("#modalDescription");
+(() => {
+  const modal = document.querySelector("#scenarioModal");
+  const modalTitle = document.querySelector("#modalTitle");
+  const modalDescription = document.querySelector("#modalDescription");
+  const closeButton = document.querySelector("#closeModal");
+  const sidebar = document.querySelector("#sidebar");
+  const breadcrumbTitle = document.querySelector("#breadcrumbTitle");
 
-function openScenario(name = "Scénario libre") {
-  modalTitle.textContent = `Préparer : ${name}`;
-  modalDescription.textContent = "Vous avez choisi une situation. Le moteur de simulation IA sera connecté lors de la phase de développement dédiée.";
-  modal.hidden = false;
-  document.querySelector("#closeModal").focus();
-}
+  function openScenario(name = "Scénario libre") {
+    modalTitle.textContent = `Préparer : ${name}`;
+    modalDescription.textContent = "Vous avez choisi une situation. Le moteur de simulation IA sera connecté lors de la phase de développement dédiée.";
+    modal.hidden = false;
+    closeButton.focus();
+  }
 
-function closeScenario() {
-  modal.hidden = true;
-}
+  function closeScenario() {
+    modal.hidden = true;
+  }
 
-document.querySelectorAll("#startSimulation, #heroStart, #objectiveStart").forEach((button) => {
-  button.addEventListener("click", () => openScenario("Nouvelle simulation"));
-});
+  function showPage(pageName) {
+    const target = document.querySelector(`#page-${pageName}`);
+    if (!target) return;
 
-document.querySelectorAll(".scenario-launch").forEach((button) => {
-  button.addEventListener("click", () => openScenario(button.dataset.scenario));
-});
+    document.querySelectorAll(".page-view").forEach((page) => {
+      page.hidden = page !== target;
+    });
 
-document.querySelector("#closeModal").addEventListener("click", closeScenario);
-document.querySelector("#confirmModal").addEventListener("click", closeScenario);
-modal.addEventListener("click", (event) => {
-  if (event.target === modal) closeScenario();
-});
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && !modal.hidden) closeScenario();
-});
+    document.querySelectorAll(".nav-link[data-page]").forEach((link) => {
+      const active = link.dataset.page === pageName;
+      link.classList.toggle("active", active);
+      if (active) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    });
 
-const sidebar = document.querySelector("#sidebar");
-document.querySelector("#mobileMenu").addEventListener("click", () => {
-  sidebar.classList.toggle("open");
-});
-document.querySelectorAll(".nav-link").forEach((link) => {
-  link.addEventListener("click", () => {
-    document.querySelectorAll(".nav-link").forEach((item) => item.classList.remove("active"));
-    link.classList.add("active");
+    breadcrumbTitle.textContent = target.dataset.title || "Espace de formation";
     sidebar.classList.remove("open");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  document.querySelectorAll("[data-page]").forEach((link) => {
+    link.addEventListener("click", (event) => {
+      const pageName = link.dataset.page;
+      if (!pageName) return;
+      event.preventDefault();
+      showPage(pageName);
+      history.replaceState(null, "", `#${pageName}`);
+    });
   });
-});
+
+  document.querySelectorAll("[data-open-scenario]").forEach((button) => {
+    button.addEventListener("click", () => openScenario(button.dataset.openScenario));
+  });
+
+  document.querySelectorAll(".scenario-launch").forEach((button) => {
+    button.addEventListener("click", () => openScenario(button.dataset.scenario));
+  });
+
+  closeButton.addEventListener("click", closeScenario);
+  document.querySelector("#confirmModal").addEventListener("click", closeScenario);
+  modal.addEventListener("click", (event) => {
+    if (event.target === modal) closeScenario();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !modal.hidden) closeScenario();
+  });
+
+  document.querySelector("#mobileMenu").addEventListener("click", () => {
+    sidebar.classList.toggle("open");
+  });
+
+  const initialPage = window.location.hash.slice(1);
+  const validPages = ["dashboard", "simulations", "scenarios", "results", "team", "settings", "help"];
+  showPage(validPages.includes(initialPage) ? initialPage : "dashboard");
+})();
