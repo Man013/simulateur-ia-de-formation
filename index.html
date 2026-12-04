@@ -12,144 +12,101 @@
   <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body>
-  <div class="app-shell">
-    <aside class="sidebar" id="sidebar">
-      <a class="brand" href="#" aria-label="Accueil Simulateur IA de Formation">
-        <span class="brand-mark"><span></span><span></span><span></span></span>
-        <span class="brand-copy"><strong>SIMULATEUR IA</strong><small>DE FORMATION</small></span>
-      </a>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#dashboard" data-page="dashboard" aria-label="Accueil Simulateur IA de Formation">
+      <span class="brand-mark"><span></span><span></span><span></span></span>
+      <span class="brand-copy"><strong>SIMULATEUR IA</strong><small>DE FORMATION</small></span>
+    </a>
+    <div class="workspace-label">ESPACE FORMATION</div>
+    <nav class="nav-list" aria-label="Navigation principale">
+      <a class="nav-link active" href="#dashboard" data-page="dashboard"><span class="nav-icon">▦</span> Tableau de bord</a>
+      <a class="nav-link" href="#simulations" data-page="simulations"><span class="nav-icon">◉</span> Simulations</a>
+      <a class="nav-link" href="#scenarios" data-page="scenarios"><span class="nav-icon">▤</span> Scénarios</a>
+      <a class="nav-link" href="#results" data-page="results"><span class="nav-icon">▥</span> Mes résultats</a>
+    </nav>
+    <div class="workspace-label admin-label">GESTION</div>
+    <nav class="nav-list" aria-label="Gestion">
+      <a class="nav-link" href="#team" data-page="team"><span class="nav-icon">♧</span> Équipe</a>
+      <a class="nav-link" href="#settings" data-page="settings"><span class="nav-icon">⚙</span> Paramètres</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="help-card"><div class="help-icon">✦</div><strong>Besoin d'aide ?</strong><p>Retrouvez les conseils pour réussir vos entraînements.</p><a href="#help" data-page="help">Centre d'aide <span>↗</span></a></div>
+      <div class="profile"><div class="avatar">AD</div><div class="profile-copy"><strong>Administrateur</strong><small>Espace de démonstration</small></div><button class="more-button" aria-label="Plus d'options">···</button></div>
+    </div>
+  </aside>
 
-      <div class="workspace-label">ESPACE FORMATION</div>
-      <nav class="nav-list" aria-label="Navigation principale">
-        <a class="nav-link active" href="#dashboard"><span class="nav-icon">▦</span> Tableau de bord</a>
-        <a class="nav-link" href="#simulations"><span class="nav-icon">◉</span> Simulations</a>
-        <a class="nav-link" href="#scenarios"><span class="nav-icon">▤</span> Scénarios</a>
-        <a class="nav-link" href="#results"><span class="nav-icon">▥</span> Mes résultats</a>
-      </nav>
+  <main class="main-content">
+    <header class="topbar">
+      <button class="mobile-menu" id="mobileMenu" aria-label="Ouvrir le menu">☰</button>
+      <div class="breadcrumb">Espace de formation <span>/</span> <strong id="breadcrumbTitle">Vue d'ensemble</strong></div>
+      <div class="topbar-actions"><span class="status"><i></i> Environnement de démonstration</span><button class="icon-button" aria-label="Notifications">♧<b></b></button><div class="top-avatar">AD</div></div>
+    </header>
 
-      <div class="workspace-label admin-label">GESTION</div>
-      <nav class="nav-list" aria-label="Gestion">
-        <a class="nav-link" href="#team"><span class="nav-icon">♧</span> Équipe</a>
-        <a class="nav-link" href="#settings"><span class="nav-icon">⚙</span> Paramètres</a>
-      </nav>
-
-      <div class="sidebar-bottom">
-        <div class="help-card">
-          <div class="help-icon">✦</div>
-          <strong>Besoin d'aide ?</strong>
-          <p>Retrouvez les conseils pour réussir vos entraînements.</p>
-          <a href="#help">Centre d'aide <span>↗</span></a>
-        </div>
-        <div class="profile">
-          <div class="avatar">AD</div>
-          <div class="profile-copy"><strong>Administrateur</strong><small>Espace de démonstration</small></div>
-          <button class="more-button" aria-label="Plus d'options">···</button>
-        </div>
-      </div>
-    </aside>
-
-    <main class="main-content" id="dashboard">
-      <header class="topbar">
-        <button class="mobile-menu" id="mobileMenu" aria-label="Ouvrir le menu">☰</button>
-        <div class="breadcrumb">Espace de formation <span>/</span> <strong>Vue d'ensemble</strong></div>
-        <div class="topbar-actions">
-          <span class="status"><i></i> Environnement de démonstration</span>
-          <button class="icon-button" aria-label="Notifications">♧<b></b></button>
-          <div class="top-avatar">AD</div>
-        </div>
-      </header>
-
-      <section class="page-content">
-        <div class="welcome-row">
-          <div>
-            <p class="eyebrow">JEUDI 04 DÉCEMBRE 2026</p>
-            <h1>Bonjour, bienvenue <span>👋</span></h1>
-            <p class="muted">Prêt à développer vos réflexes en relation client ?</p>
-          </div>
-          <button class="primary-button" id="startSimulation"><span>＋</span> Nouvelle simulation</button>
-        </div>
-
-        <section class="hero-card">
-          <div class="hero-content">
-            <div class="hero-pill"><span>✦</span> FORMATION INTELLIGENTE</div>
-            <h2>Entraînez-vous aujourd'hui.<br><em>Progressez chaque jour.</em></h2>
-            <p>Affrontez des situations clients réalistes, développez vos compétences et obtenez un feedback personnalisé grâce à l'intelligence artificielle.</p>
-            <button class="hero-button" id="heroStart">Commencer un entraînement <span>→</span></button>
-          </div>
-          <div class="hero-art" aria-hidden="true">
-            <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-            <div class="glow"></div>
-            <div class="ai-core"><span>✦</span></div>
-            <div class="floating-card card-top"><span class="mini-dot"></span> Analyse conversationnelle</div>
-            <div class="floating-card card-bottom"><strong>+ Compétences</strong><small>Votre progression commence ici</small></div>
-          </div>
-        </section>
-
-        <div class="section-heading">
-          <div><h3>Votre espace en un coup d'œil</h3><p class="muted">Les indicateurs de votre activité de formation.</p></div>
-          <span class="period-chip">Depuis le début <span>⌄</span></span>
-        </div>
-
+    <div class="page-content">
+      <section class="page-view" id="page-dashboard" data-title="Vue d'ensemble">
+        <div class="welcome-row"><div><p class="eyebrow">ESPACE DE FORMATION</p><h1>Bonjour, bienvenue <span>👋</span></h1><p class="muted">Prêt à développer vos réflexes en relation client ?</p></div><button class="primary-button" data-open-scenario="Nouvelle simulation"><span>＋</span> Nouvelle simulation</button></div>
+        <section class="hero-card"><div class="hero-content"><div class="hero-pill"><span>✦</span> FORMATION INTELLIGENTE</div><h2>Entraînez-vous aujourd'hui.<br><em>Progressez chaque jour.</em></h2><p>Affrontez des situations clients réalistes, développez vos compétences et obtenez un feedback personnalisé grâce à l'intelligence artificielle.</p><button class="hero-button" data-open-scenario="Nouvelle simulation">Commencer un entraînement <span>→</span></button></div><div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="glow"></div><div class="ai-core"><span>✦</span></div><div class="floating-card card-top"><span class="mini-dot"></span> Analyse conversationnelle</div><div class="floating-card card-bottom"><strong>+ Compétences</strong><small>Votre progression commence ici</small></div></div></section>
+        <div class="section-heading"><div><h3>Votre espace en un coup d'œil</h3><p class="muted">Les indicateurs de votre activité de formation.</p></div><span class="period-chip">Depuis le début <span>⌄</span></span></div>
         <section class="stats-grid" aria-label="Indicateurs de formation">
-          <article class="stat-card">
-            <div class="stat-top"><span>Simulations réalisées</span><span class="stat-icon purple">◉</span></div>
-            <div class="stat-value">—</div><div class="stat-foot">Aucune simulation enregistrée</div>
-          </article>
-          <article class="stat-card">
-            <div class="stat-top"><span>Score moyen</span><span class="stat-icon blue">◎</span></div>
-            <div class="stat-value">— <small>/ 20</small></div><div class="stat-foot">Disponible après vos entraînements</div>
-          </article>
-          <article class="stat-card">
-            <div class="stat-top"><span>Temps d'entraînement</span><span class="stat-icon orange">◷</span></div>
-            <div class="stat-value">0 <small>min</small></div><div class="stat-foot">Votre temps cumulé</div>
-          </article>
-          <article class="stat-card">
-            <div class="stat-top"><span>Progression</span><span class="stat-icon green">↗</span></div>
-            <div class="stat-value">—</div><div class="stat-foot">Évolution de vos compétences</div>
-          </article>
+          <article class="stat-card"><div class="stat-top"><span>Simulations réalisées</span><span class="stat-icon purple">◉</span></div><div class="stat-value">—</div><div class="stat-foot">Aucune simulation enregistrée</div></article>
+          <article class="stat-card"><div class="stat-top"><span>Score moyen</span><span class="stat-icon blue">◎</span></div><div class="stat-value">— <small>/ 20</small></div><div class="stat-foot">Disponible après vos entraînements</div></article>
+          <article class="stat-card"><div class="stat-top"><span>Temps d'entraînement</span><span class="stat-icon orange">◷</span></div><div class="stat-value">0 <small>min</small></div><div class="stat-foot">Votre temps cumulé</div></article>
+          <article class="stat-card"><div class="stat-top"><span>Progression</span><span class="stat-icon green">↗</span></div><div class="stat-value">—</div><div class="stat-foot">Évolution de vos compétences</div></article>
         </section>
-
         <div class="lower-grid">
-          <section class="panel" id="scenarios">
-            <div class="panel-heading"><div><h3>Scénarios populaires</h3><p class="muted">Choisissez une situation pour vous entraîner.</p></div><a href="#all-scenarios">Voir tout <span>→</span></a></div>
-            <div class="scenario-list">
-              <article class="scenario-item">
-                <div class="scenario-symbol angry">!</div><div class="scenario-info"><strong>Client très mécontent</strong><small>Réclamation · Gestion des émotions</small></div><span class="level difficult">Difficile</span><button class="scenario-launch" data-scenario="Client très mécontent" aria-label="Lancer le scénario Client très mécontent">→</button>
-              </article>
-              <article class="scenario-item">
-                <div class="scenario-symbol clock">◷</div><div class="scenario-info"><strong>Client impatient</strong><small>Attente · Communication claire</small></div><span class="level medium">Intermédiaire</span><button class="scenario-launch" data-scenario="Client impatient" aria-label="Lancer le scénario Client impatient">→</button>
-              </article>
-              <article class="scenario-item">
-                <div class="scenario-symbol refund">↶</div><div class="scenario-info"><strong>Demande de remboursement</strong><small>Objections · Recherche de solution</small></div><span class="level medium">Intermédiaire</span><button class="scenario-launch" data-scenario="Demande de remboursement" aria-label="Lancer le scénario Demande de remboursement">→</button>
-              </article>
-            </div>
-          </section>
-
-          <section class="panel objective-panel" id="results">
-            <div class="panel-heading"><div><h3>Votre prochain objectif</h3><p class="muted">Un petit pas après l'autre.</p></div><span class="target-icon">✧</span></div>
-            <div class="objective-visual"><div class="target-ring"><span>0<small>%</small></span></div></div>
-            <strong class="objective-title">Votre parcours commence ici</strong>
-            <p class="muted objective-text">Réalisez votre première simulation pour obtenir une évaluation et découvrir vos axes de progression.</p>
-            <button class="secondary-button" id="objectiveStart">Faire ma première simulation <span>→</span></button>
-          </section>
+          <section class="panel"><div class="panel-heading"><div><h3>Scénarios populaires</h3><p class="muted">Choisissez une situation pour vous entraîner.</p></div><a href="#scenarios" data-page="scenarios">Voir tout <span>→</span></a></div><div class="scenario-list">
+            <article class="scenario-item"><div class="scenario-symbol angry">!</div><div class="scenario-info"><strong>Client très mécontent</strong><small>Réclamation · Gestion des émotions</small></div><span class="level difficult">Difficile</span><button class="scenario-launch" data-scenario="Client très mécontent" aria-label="Lancer le scénario Client très mécontent">→</button></article>
+            <article class="scenario-item"><div class="scenario-symbol clock">◷</div><div class="scenario-info"><strong>Client impatient</strong><small>Attente · Communication claire</small></div><span class="level medium">Intermédiaire</span><button class="scenario-launch" data-scenario="Client impatient" aria-label="Lancer le scénario Client impatient">→</button></article>
+            <article class="scenario-item"><div class="scenario-symbol refund">↶</div><div class="scenario-info"><strong>Demande de remboursement</strong><small>Objections · Recherche de solution</small></div><span class="level medium">Intermédiaire</span><button class="scenario-launch" data-scenario="Demande de remboursement" aria-label="Lancer le scénario Demande de remboursement">→</button></article>
+          </div></section>
+          <section class="panel objective-panel"><div class="panel-heading"><div><h3>Votre prochain objectif</h3><p class="muted">Un petit pas après l'autre.</p></div><span class="target-icon">✧</span></div><div class="objective-visual"><div class="target-ring"><span>0<small>%</small></span></div></div><strong class="objective-title">Votre parcours commence ici</strong><p class="muted objective-text">Réalisez votre première simulation pour obtenir une évaluation et découvrir vos axes de progression.</p><button class="secondary-button" data-open-scenario="Première simulation">Faire ma première simulation <span>→</span></button></section>
         </div>
-        <footer class="footer"><span>© 2026 SIMULATEUR IA DE FORMATION</span><span>Apprendre · S'entraîner · Progresser</span></footer>
       </section>
-    </main>
-  </div>
 
-  <div class="modal-backdrop" id="scenarioModal" hidden>
-    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <button class="modal-close" id="closeModal" aria-label="Fermer">×</button>
-      <div class="modal-spark">✦</div>
-      <p class="eyebrow">PROCHAINE ÉTAPE</p>
-      <h2 id="modalTitle">Préparer votre simulation</h2>
-      <p id="modalDescription">Vous avez choisi un scénario. Le moteur de simulation IA sera connecté lors de la phase de développement dédiée.</p>
-      <div class="modal-note"><strong>Mode aperçu</strong><span>Cette première version présente l'interface. La conversation IA et l'évaluation seront ajoutées dans les prochaines phases.</span></div>
-      <button class="primary-button modal-action" id="confirmModal">Compris</button>
-    </section>
-  </div>
+      <section class="page-view" id="page-simulations" data-title="Simulations" hidden>
+        <div class="view-heading"><p class="eyebrow">ENTRAÎNEMENT</p><h1>Mes simulations</h1><p class="muted">Lancez un entraînement pour pratiquer vos réponses face à différentes situations clients.</p></div>
+        <div class="view-grid">
+          <article class="panel feature-panel"><span class="stat-icon blue">◉</span><h3>Nouvelle simulation</h3><p class="muted">Choisissez un scénario et préparez-vous à échanger avec un client virtuel.</p><button class="primary-button" data-open-scenario="Nouvelle simulation">Préparer une simulation →</button></article>
+          <article class="panel"><h3>Historique des simulations</h3><p class="muted">Vos entraînements terminés apparaîtront ici.</p><div class="empty-state"><span>◷</span><strong>Aucune simulation pour le moment</strong><small>Votre historique se remplira après vos premiers entraînements.</small></div></article>
+        </div>
+      </section>
 
-  <script src="assets/js/app.js" defer></script>
+      <section class="page-view" id="page-scenarios" data-title="Scénarios" hidden>
+        <div class="view-heading"><p class="eyebrow">BIBLIOTHÈQUE</p><h1>Bibliothèque de scénarios</h1><p class="muted">Découvrez les situations proposées pour développer vos compétences relationnelles.</p></div>
+        <div class="scenario-cards">
+          <article class="panel scenario-card"><div class="scenario-symbol angry">!</div><span class="level difficult">Difficile</span><h3>Client très mécontent</h3><p class="muted">Apprendre à écouter une réclamation, garder son calme et proposer une solution adaptée.</p><button class="secondary-button" data-open-scenario="Client très mécontent">Choisir ce scénario →</button></article>
+          <article class="panel scenario-card"><div class="scenario-symbol clock">◷</div><span class="level medium">Intermédiaire</span><h3>Client impatient</h3><p class="muted">Communiquer clairement avec un client qui attend une réponse rapide.</p><button class="secondary-button" data-open-scenario="Client impatient">Choisir ce scénario →</button></article>
+          <article class="panel scenario-card"><div class="scenario-symbol refund">↶</div><span class="level medium">Intermédiaire</span><h3>Demande de remboursement</h3><p class="muted">Comprendre une objection et rechercher une issue satisfaisante.</p><button class="secondary-button" data-open-scenario="Demande de remboursement">Choisir ce scénario →</button></article>
+        </div>
+      </section>
+
+      <section class="page-view" id="page-results" data-title="Mes résultats" hidden>
+        <div class="view-heading"><p class="eyebrow">SUIVI PÉDAGOGIQUE</p><h1>Mes résultats</h1><p class="muted">Retrouvez ici vos scores, vos évaluations et vos axes de progression.</p></div>
+        <div class="stats-grid"><article class="stat-card"><div class="stat-top">Simulations terminées</div><div class="stat-value">0</div><div class="stat-foot">Aucune donnée enregistrée</div></article><article class="stat-card"><div class="stat-top">Score moyen</div><div class="stat-value">— <small>/ 20</small></div><div class="stat-foot">En attente de votre première évaluation</div></article><article class="stat-card"><div class="stat-top">Compétences suivies</div><div class="stat-value">0</div><div class="stat-foot">Aucune évaluation disponible</div></article><article class="stat-card"><div class="stat-top">Progression</div><div class="stat-value">—</div><div class="stat-foot">À déterminer</div></article></div>
+        <article class="panel empty-panel"><div class="empty-state"><span>▥</span><strong>Vos résultats apparaîtront ici</strong><small>Les rapports et scores seront disponibles lorsque le système d'évaluation sera développé.</small></div></article>
+      </section>
+
+      <section class="page-view" id="page-team" data-title="Équipe" hidden>
+        <div class="view-heading"><p class="eyebrow">GESTION</p><h1>Équipe</h1><p class="muted">Espace de présentation de la future gestion des apprenants et des formateurs.</p></div>
+        <article class="panel info-panel"><span class="stat-icon purple">♧</span><h3>Gestion des utilisateurs</h3><p class="muted">Cette rubrique accueillera l'ajout des apprenants, l'organisation des équipes et le suivi de leurs activités.</p><span class="notice-label">Fonctionnalité prévue dans une prochaine phase</span></article>
+      </section>
+
+      <section class="page-view" id="page-settings" data-title="Paramètres" hidden>
+        <div class="view-heading"><p class="eyebrow">CONFIGURATION</p><h1>Paramètres</h1><p class="muted">Les options de configuration de l'application seront regroupées dans cet espace.</p></div>
+        <article class="panel info-panel"><span class="stat-icon blue">⚙</span><h3>Préférences de l'application</h3><p class="muted">Les paramètres du profil, de l'espace de formation et des notifications seront ajoutés ultérieurement.</p><span class="notice-label">Fonctionnalité prévue dans une prochaine phase</span></article>
+      </section>
+
+      <section class="page-view" id="page-help" data-title="Centre d'aide" hidden>
+        <div class="view-heading"><p class="eyebrow">ASSISTANCE</p><h1>Centre d'aide</h1><p class="muted">Quelques repères pour découvrir cette maquette.</p></div>
+        <article class="panel info-panel"><h3>Comment utiliser cette version ?</h3><p class="muted">Parcourez les rubriques avec le menu latéral, ouvrez la bibliothèque de scénarios et cliquez sur « Choisir ce scénario » pour afficher la fenêtre de présentation.</p><p class="muted">Cette version est une maquette : elle ne lance pas encore de conversation avec une intelligence artificielle et n'enregistre pas de résultats.</p></article>
+      </section>
+      <footer class="footer"><span>© 2026 SIMULATEUR IA DE FORMATION</span><span>Apprendre · S'entraîner · Progresser</span></footer>
+    </div>
+  </main>
+</div>
+
+<div class="modal-backdrop" id="scenarioModal" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" id="closeModal" aria-label="Fermer">×</button><div class="modal-spark">✦</div><p class="eyebrow">PROCHAINE ÉTAPE</p><h2 id="modalTitle">Préparer votre simulation</h2><p id="modalDescription">Vous avez choisi un scénario.</p><div class="modal-note"><strong>Mode aperçu</strong><span>Cette première version présente l'interface. La conversation IA et l'évaluation seront ajoutées dans les prochaines phases.</span></div><button class="primary-button modal-action" id="confirmModal">Compris</button></section></div>
+<script src="assets/js/app.js" defer></script>
 </body>
 </html>
