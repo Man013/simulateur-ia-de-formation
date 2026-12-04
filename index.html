@@ -122,6 +122,76 @@
         <article class="panel info-panel"><span class="stat-icon purple">♧</span><h3>Gestion des utilisateurs</h3><p class="muted">Cette rubrique accueillera l'ajout des apprenants, l'organisation des équipes et le suivi de leurs activités.</p><span class="notice-label">Fonctionnalité prévue dans une prochaine phase</span></article>
       </section>
 
+      
+<section class="page-view" id="page-notifications" data-title="Notifications" hidden>
+  <div class="page-heading">
+    <div>
+      <h1>Notifications</h1>
+      <p>Consultez les alertes et les informations importantes de votre espace administrateur.</p>
+    </div>
+    <button type="button" class="primary-button" id="markAllNotificationsRead">
+      ✓ Tout marquer comme lu
+    </button>
+  </div>
+
+  <div class="notification-summary">
+    <div class="notification-summary-card">
+      <span class="notification-summary-icon">🔔</span>
+      <div>
+        <strong id="notificationTotal">3</strong>
+        <small>Total des notifications</small>
+      </div>
+    </div>
+    <div class="notification-summary-card">
+      <span class="notification-summary-icon">📩</span>
+      <div>
+        <strong id="notificationUnread">2</strong>
+        <small>Non lues</small>
+      </div>
+    </div>
+  </div>
+
+  <div class="notification-panel">
+    <div class="notification-panel-heading">
+      <h2>Centre de notifications</h2>
+      <span>Activité récente</span>
+    </div>
+
+    <div id="notificationList">
+      <article class="notification-item unread" data-notification>
+        <span class="notification-icon">👤</span>
+        <div class="notification-content">
+          <strong>Bienvenue dans votre espace administrateur</strong>
+          <p>Votre espace de gestion est prêt à être configuré.</p>
+          <small>Notification de bienvenue</small>
+        </div>
+        <button type="button" class="notification-read" data-mark-read>Marquer comme lu</button>
+      </article>
+
+      <article class="notification-item unread" data-notification>
+        <span class="notification-icon">🎯</span>
+        <div class="notification-content">
+          <strong>Module de formation</strong>
+          <p>Vous pouvez consulter les scénarios disponibles dans votre simulateur.</p>
+          <small>Information</small>
+        </div>
+        <button type="button" class="notification-read" data-mark-read>Marquer comme lu</button>
+      </article>
+
+      <article class="notification-item" data-notification>
+        <span class="notification-icon">⚙️</span>
+        <div class="notification-content">
+          <strong>Configuration du compte</strong>
+          <p>Pensez à vérifier les paramètres de votre espace.</p>
+          <small>Rappel administratif</small>
+        </div>
+        <button type="button" class="notification-read" data-mark-read>Marquer comme lu</button>
+      </article>
+    </div>
+  </div>
+</section>
+
+      
       <section class="page-view" id="page-settings" data-title="Paramètres" hidden>
         <div class="view-heading"><p class="eyebrow">CONFIGURATION</p><h1>Paramètres</h1><p class="muted">Les options de configuration de l'application seront regroupées dans cet espace.</p></div>
         <article class="panel info-panel"><span class="stat-icon blue">⚙</span><h3>Préférences de l'application</h3><p class="muted">Les paramètres du profil, de l'espace de formation et des notifications seront ajoutés ultérieurement.</p><span class="notice-label">Fonctionnalité prévue dans une prochaine phase</span></article>
